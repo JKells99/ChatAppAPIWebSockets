@@ -8,6 +8,9 @@ const app = express();
 const port = 3000;
 const secret = 'mysecretkey';
 
+global.debug = true;
+
+
 app.use(express.json());
 
 app.post('/register', async (req, res) => {
@@ -25,6 +28,8 @@ app.get("/getAllUsers", async (req, res) => {
     res.status(200).send(users);
 
 });
+
+
 
 app.server = app.listen(port, () => {
     console.log(`Server running on port ${port}`);
