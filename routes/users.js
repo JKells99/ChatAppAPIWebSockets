@@ -41,7 +41,10 @@ router.post('/login', async (req, res) => {
     const match = comparePassword(password, user[0].password)
 
     if (match) {
-        const token = admin ? jwt.sign({ username, isadmin: true }, secret, { expiresIn: '6h' }) : jwt.sign({ username }, secret, { expiresIn: '6h'})
+        const tokenPayload = { id: user[0].id, username: user[0].username, isAdmin: admin };
+
+
+        const token = jwt.sign({ tokenPayload}, secret, { expiresIn: '6h' })
 
         if (debug) {
             console.log('Token Sent Back To User');
