@@ -22,7 +22,7 @@ const registerUser = async (username, password) => {
     try {
         const [data] = await connection.query('INSERT INTO users (username, password) VALUES (?, ?)', [username, hashedPassword]);
         if(debug){
-            console.log('Fetched User Registered!:');
+            console.log('User Registered!:');
 
         }
         return data;
