@@ -1,22 +1,21 @@
-
 const jwt = require('jsonwebtoken');
 const secret = 'mysecretkey';
 
-// Create and configure WebSocket server
-const authenticateWebSocket = (req, res, next) => {
-    const token = req.header.user.token;
+const authenticateWebSocket = (req, socket, head, next) => {
+    const token = req.headers['sec-websocket-protocol'];
     if (token) {
         jwt.verify(token, secret, (err, decoded) => {
             if (err) {
-                res.status(403).send('Forbidden');
+                socket.destroy();
             } else {
                 req.user = decoded;
                 next();
             }
         });
     } else {
-        res.status(401).send('Unauthorized');
+        socket.destroy();
     }
-};
+}
+
 
 module.exports = authenticateWebSocket;
