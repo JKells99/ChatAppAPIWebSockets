@@ -5,7 +5,10 @@ const getAllUsers = async () => {
     try {
         const connection = await db;
         const [data] = await connection.query('SELECT * FROM users');
-        console.table(data)
+        if(debug){
+            console.log('Fetched all users!:');
+            console.table(data)
+        }
         return data;
     } catch (err) {
         console.error('Error fetching users:', err);
@@ -18,7 +21,10 @@ const registerUser = async (username, password) => {
     const hashedPassword = await hash(password, 10);
     try {
         const [data] = await connection.query('INSERT INTO users (username, password) VALUES (?, ?)', [username, hashedPassword]);
-        console.table(data);
+        if(debug){
+            console.log('Fetched User Registered!:');
+
+        }
         return data;
     } catch (err) {
         console.error('Error registering user:', err);
@@ -26,7 +32,24 @@ const registerUser = async (username, password) => {
     }
 }
 
+const getUserByUserName = async (username) => {
+    try {
+        const connection = await db;
+        const [data] = await connection.query('SELECT * FROM users WHERE username = ?', [username]);
+        if(debug){
+            console.log('Fetched user by username!:');
+
+        }
+        return data;
+    } catch (err) {
+        console.error('Error fetching user by username:', err);
+        throw err;
+    }
+
+}
+
 module.exports = {
     getAllUsers,
-    registerUser
+    registerUser,
+    getUserByUserName
 }
