@@ -25,7 +25,7 @@ const initializeWebSocket = (app) => {
             socket.destroy(); // Close the socket if no token is provided
         }
     };
-
+//hi
     // WebSocket route
     app.ws('/chat', (ws, req) => {
         authenticateWebSocket(req, ws, null, () => {
