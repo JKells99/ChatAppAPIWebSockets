@@ -1,7 +1,8 @@
 const express = require('express');
 const jwt = require('jsonwebtoken');
 const db = require('../DAL/user.dal');
-const {comparePassword, checkUserLength} = require("../utils/helperfunctions");
+const {comparePassword, checkUserLength, checkUserIsAdmin} = require("../utils/helperfunctions");
+const checkAdmin = require("../utils/middlewares/checkisadmin");
 const router = express.Router();
 
 const secret = 'mysecretkey';
@@ -17,7 +18,7 @@ router.post('/register', async (req, res) => {
     });
 });
 
-router.get("/getAllUsers", async (req, res) => {
+router.get("/getAllUsers", checkAdmin, async (req, res) => {
     const users = await db.getAllUsers();
     res.status(200).send(users);
 
@@ -35,11 +36,12 @@ router.post('/login', async (req, res) => {
         return;
     }
 
+    const admin = checkUserIsAdmin(user)
+
     const match = comparePassword(password, user[0].password)
 
     if (match) {
-
-        const token = jwt.sign({username}, secret, {expiresIn: '6h'});
+        const token = admin ? jwt.sign({ username, isadmin: true }, secret, { expiresIn: '6h' }) : jwt.sign({ username }, secret, { expiresIn: '6h'})
 
         if (debug) {
             console.log('Token Sent Back To User');
