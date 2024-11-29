@@ -10,10 +10,18 @@ function checkUserLength(user) {
     return user.length !== 0;
 }
 
+const checkUserIsAdmin = (user) => {
+    if(user[0].isadmin === 1){
+        return true;
+    }
+
+}
+
 
 
 module.exports = {
     comparePassword,
-    checkUserLength
+    checkUserLength,
+    checkUserIsAdmin
 
 }
