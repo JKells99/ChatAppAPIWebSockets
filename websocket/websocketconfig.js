@@ -6,7 +6,7 @@ const secret = 'mysecretkey';
 
 // Initialize WebSocket on the provided Express app
 const initializeWebSocket = (app) => {
-    expressWs(app);
+    const expressWsInstance = expressWs(app);
 
     // WebSocket authentication middleware
     const authenticateWebSocket = (req, socket, head, next) => {
@@ -35,19 +35,25 @@ const initializeWebSocket = (app) => {
                 console.log('Received:', msg);
 
                 const parsedMessage = JSON.parse(msg);
-                const userId = req.tokenPayload.id;
+                const userId = req.user.tokenPayload.id;
+                const username = req.user.tokenPayload.username;
+
+
+
 
                 if (parsedMessage.type === 'chat') {
                     const chatMessage = parsedMessage.message;
 
+
                     try {
-                        await db.saveMessage(userId, chatMessage);
+                        await db.saveMessage(userId, chatMessage,username);
 
 
                         const messages = await db.getAllMessages();
 
 
-                        ws.getWss().clients.forEach((client) => {
+
+                        expressWsInstance.getWss().clients.forEach((client) => {
                             if (client.readyState === ws.OPEN) {
                                 client.send(JSON.stringify({
                                     type: 'allMessages',

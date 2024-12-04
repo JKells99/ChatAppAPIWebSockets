@@ -1,9 +1,9 @@
 
 const db = require('../DAL/auth/Db.auth');
-const saveMessage = async (userId, message) => {
+const saveMessage = async (userId, message,username) => {
     try {
         const connection = await db;
-        const [data] = await connection.query('INSERT INTO messages (user_id, message) VALUES (?, ?)', [userId, message]);
+        const [data] = await connection.query('INSERT INTO messages (user_id, message,username) VALUES (?, ?,?)', [userId, message,username]);
         if(debug){
             console.log('Message Saved!:');
         }

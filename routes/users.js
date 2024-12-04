@@ -48,6 +48,7 @@ router.post('/login', async (req, res) => {
 
         if (debug) {
             console.log('Token Sent Back To User');
+            console.log(token);
         }
         res.status(200).send(token);
     } else {

@@ -9,14 +9,20 @@ const {response} = require("express");
 
 const app = express();
 const expressWsInstance = ws(app);
+
+const cors = require('cors');
+app.use(cors());
 const port = 3000;
 
 global.debug = true;
 app.use(express.json());
 
-app.use("/users", users);
+const corsOptions = {
+    origin: 'http://localhost:5173',
+    optionsSuccessStatus: 200,
+};
 
-
+app.use("/users",cors(corsOptions), users);
 
 initiliazeWebSocket(app);
 
